@@ -52,6 +52,7 @@
             <li><a href="#Work">Experience &amp; Teaching</a></li>
             <li><a href="#publications">Publications &amp; Talks</a></li>
             <li><a href="#projects">Side Projects</a></li>
+            <li><a href="software.html">Software</a></li>
             <li><a href="#Awards">Honors &amp; Service</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
@@ -70,7 +71,7 @@
         <p>My doctoral research asks whether two coupled cavity&ndash;qubit systems can host a qubit encoded in hybrid light&ndash;matter (polariton) states through their static Hamiltonian, without continuous driving or engineered dissipation. I study the spectrum, symmetries, and closed- and open-system dynamics of this quantum Rabi dimer, and use electromagnetic simulations to assess a proposed superconducting-circuit implementation.</p>
         <p>Alongside my dissertation work, I collaborate on Hamiltonian models of coupled magnon&ndash;photon systems at UC Merced, studied non-Hermitian spin-torque oscillator arrays during my M.S. at SJSU, and developed numerical routines for superconducting-qudit control and process tomography at Lawrence Livermore National Laboratory. I also have extensive experience teaching physics&mdash;including serving as a Teaching Assistant and delivering multiple guest lectures in Computational Physics&mdash;and channel my core mathematical and numerical logic into building scientific and educational software tools as side projects.</p>
         <p>I am seeking research opportunities in theoretical quantum physics, quantum information, and computational physics across academia, national laboratories, and industry.</p>
-        <p class="profile-links"><a href="#Headline">Explore my research</a> &middot; <a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">View Master CV</a> &middot; <a href="mailto:skamboj4@ucmerced.edu">Get in touch</a></p>
+        <p class="profile-links"><a href="#Headline">Explore my research</a> &middot; <a href="mailto:skamboj4@ucmerced.edu">Get in touch</a></p>
     </section>
 
     <section id="Headline">
@@ -98,7 +99,7 @@
                 <li><strong>Circuit modeling:</strong> COMSOL electromagnetic simulation, capacitance and impedance extraction, and inductive participation analysis.</li>
                 <li><strong>Control and characterization:</strong> Pulse-level superconducting-qudit control, linear-inversion quantum process tomography, and Ramsey and T1/T2 analysis.</li>
                 <li><strong>Quantum error correction:</strong> Stabilizer simulation, correlated-noise models, Monte Carlo benchmarking, Stim, and PyMatching.</li>
-                <li><strong>Software:</strong> Python, NumPy, SciPy, QuTiP, Matplotlib, Flask, Git, Linux, pytest, and LaTeX; JavaScript and Google Cloud for web applications.</li>
+                <li><strong>Software:</strong> Python, NumPy, SciPy, QuTiP, Qiskit, Matplotlib, Flask, Git, Linux, pytest, and LaTeX; JavaScript and Google Cloud for web applications.</li>
             </ul>
         </div>
     </section>
@@ -196,8 +197,13 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
         </div>
 
         <div class="project">
+            <h3>qpe-check: Verified Quantum Phase Estimation</h3>
+            <p>Open-source Python package (<a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI</a>; v0.1.0) that builds qubit encodings and quantum phase estimation circuits for small Hamiltonians and checks each eigenvalue against exact diagonalization. Tested on simulators with known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes&ndash;Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P&minus;, X&minus;) sector (Python, Qiskit 2.x, NumPy, SciPy, pytest).</p>
+        </div>
+
+        <div class="project">
             <h3>Physics Concept Analyzer Tool (PCAT)</h3>
-            <p>Web application deployed on Google App Engine for physics courses at UC Merced that guides students through concept identification, model assumptions, and mathematical setup before starting a calculation (Python, Flask, Google Cloud, JavaScript).</p>
+            <p>Web application, in testing for physics courses at UC Merced, that guides students through concept identification, model assumptions, and mathematical setup before starting a calculation (Python, Flask, Google Cloud, JavaScript).</p>
         </div>
 
         <div class="project">
@@ -208,6 +214,7 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
                 <li><strong>Neural Network Digit Recognition:</strong> Feedforward neural network for MNIST handwritten-digit recognition in TensorFlow/Keras, 97.6% test accuracy (<a href="https://github.com/shivam1kamboj/Neural-Network-basics" target="_blank" rel="noopener noreferrer">GitHub</a>).</li>
             </ul>
         </div>
+        <p class="profile-links"><a href="software.html">More on these builds, and how I use AI to build them &rarr;</a></p>
     </section>
 
       <section id="Awards">

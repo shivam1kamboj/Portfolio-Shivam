@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Software built alongside a theoretical physics PhD: qpe-check, nonmarkov_qec and PCAT, with a plain account of how AI was used.">
+<title>Builds &amp; Tools — Shivam Kamboj</title>
+<style>
+  :root {
+    --bg: #0d1014; --panel: #161b21; --panel-2: #1d242c; --line: #2a333d;
+    --text: #e9edf1; --muted: #9aa6b2; --accent: #00bfff; --accent-dim: rgba(0,191,255,.12);
+    --warm: #ffb454; --ok: #5ad19a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; line-height: 1.6; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .top a { text-decoration: none; color: var(--muted); font-size: .9rem; }
+  .top nav a { margin-left: 18px; }
+  .top nav a:hover { color: var(--accent); }
+
+  /* hero */
+  .hero { padding: 72px 0 48px; position: relative; }
+  .eyebrow { color: var(--accent); letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; font-weight: bold; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1; margin: 12px 0 18px; max-width: 18ch; }
+  .hero h1 span { color: var(--accent); }
+  .lead { font-size: 1.12rem; color: #cfd6dd; max-width: 70ch; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 36px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--text); }
+  .stat small { color: var(--muted); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+  h2 { font-size: 1.7rem; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 75ch; }
+
+  /* how I build */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .col h3 { margin: 0 0 10px; font-size: 1.05rem; }
+  .col.me { border-top: 3px solid var(--accent); }
+  .col.ai { border-top: 3px solid var(--warm); }
+  .col ul { margin: 0; padding-left: 18px; }
+  .col li + li { margin-top: 6px; }
+  .pipeline { display: flex; gap: 0; margin-top: 28px; overflow-x: auto; padding-bottom: 6px; }
+  .step { flex: 1 0 150px; background: var(--panel-2); border: 1px solid var(--line); padding: 14px; position: relative; }
+  .step:first-child { border-radius: 10px 0 0 10px; }
+  .step:last-child { border-radius: 0 10px 10px 0; }
+  .step .n { color: var(--accent); font-weight: bold; font-size: .8rem; }
+  .step .who { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .who.me { color: var(--accent); } .who.ai { color: var(--warm); } .who.both { color: var(--ok); }
+  .step p { margin: 4px 0 0; font-size: .88rem; color: #cfd6dd; }
+
+  /* featured */
+  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .feature > * { min-width: 0; }
+  .feature h3 { margin: 4px 0 2px; font-size: 1.45rem; }
+  .version { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
+  .feature ul.claims { margin: 6px 0 10px; padding-left: 18px; }
+  .feature ul.claims li + li { margin-top: 6px; }
+  .tag { display: inline-block; font-size: .74rem; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); margin: 0 6px 6px 0; }
+  .tag.domain { border-color: var(--accent); color: var(--accent); }
+  .fig { background: #fff; border-radius: 10px; padding: 8px; margin: 0; align-self: start; }
+  .fig pre { margin: 0; padding: 10px 12px; overflow-x: auto; color: #1d242c; font-size: .82rem; line-height: 1.5; }
+  .fig pre + pre { border-top: 1px solid #dde2e6; }
+  .fig figcaption { color: #333; font-size: .78rem; padding: 6px 4px 2px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; font-size: .9rem; }
+  .roles div { background: var(--panel-2); border-radius: 8px; padding: 10px 12px; }
+  .roles b { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .links a { margin-right: 14px; font-weight: bold; text-decoration: none; display: inline-block; }
+
+  /* other builds */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 26px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+  .card h3 { margin: 4px 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0 0 10px; color: #cfd6dd; font-size: .93rem; }
+  .card .foot { margin-top: auto; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .dist { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+  /* skills list */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .skill code { color: var(--accent); font-size: .95rem; }
+  .skill p { margin: 4px 0 0; font-size: .88rem; color: #cfd6dd; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: .9rem; text-align: center; }
+
+  @media (max-width: 800px) {
+    .split, .feature, .roles { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .top nav { display: none; }
+    .hero { padding-top: 44px; }
+    .feature { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html">&larr; Shivam Kamboj · Theoretical Physics</a>
+    <nav aria-label="Page sections">
+      <a href="#how">How I build</a><a href="#featured">Featured</a><a href="#builds">Builds</a><a href="#skills">Workflow skills</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Beyond the dissertation</div>
+    <h1>Learning new fields fast, and building <span>with AI, carefully.</span></h1>
+    <p class="lead">My research is the spectral and dynamical analysis of effective Hamiltonians. Outside that work I learn neighbouring fields, and some well outside physics, by building real tools in them. AI coding models are one of the tools I use for that. This page shows what I made, exactly what the AI did, and the practices I use to keep the results correct.</p>
+    <div class="stats">
+      <div class="stat"><b>2 packages</b><small>on PyPI: qpe-check, nonmarkov-qec</small></div>
+      <div class="stat"><b>In testing</b><small>PCAT, with UC Merced physics courses</small></div>
+      <div class="stat"><b>4 skills</b><small>custom AI workflow skills I wrote</small></div>
+    </div>
+  </header>
+
+  <main>
+  <!-- HOW I BUILD -->
+  <section id="how">
+    <h2>How I build with AI</h2>
+    <p class="sub">A plain account of who does what. The AI writes a large share of the implementation code. I decide what is worth building, what counts as correct, and whether it ships.</p>
+
+    <div class="split">
+      <div class="col me">
+        <h3>What I own</h3>
+        <ul>
+          <li>Choosing the problem and the scientific question</li>
+          <li>Design notes written and reviewed before each module</li>
+          <li>Physics and math checks: analytic limits, matched baselines, known results</li>
+          <li>Reviewing every change before it is merged</li>
+          <li>Using each tool myself as a physicist would, testing its outputs for accuracy, and sending revisions until it is easy to use</li>
+          <li>Reading the results and deciding what to claim</li>
+        </ul>
+      </div>
+      <div class="col ai">
+        <h3>What AI speeds up</h3>
+        <ul>
+          <li>Implementation code and refactoring from my design notes</li>
+          <li>Test scaffolding, typing, linting fixes, CI setup</li>
+          <li>Learning an unfamiliar library or field quickly (Stim, Flask, Cloud)</li>
+          <li>Documentation drafts and adversarial review passes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pipeline" aria-label="Build workflow">
+      <div class="step"><div class="n">01</div><div class="who me">Me</div><p>Question &amp; scope</p></div>
+      <div class="step"><div class="n">02</div><div class="who me">Me</div><p>Design note</p></div>
+      <div class="step"><div class="n">03</div><div class="who ai">AI</div><p>Implementation</p></div>
+      <div class="step"><div class="n">04</div><div class="who both">Both</div><p>Tests against analytic results</p></div>
+      <div class="step"><div class="n">05</div><div class="who both">Both</div><p>Independent review pass</p></div>
+      <div class="step"><div class="n">06</div><div class="who me">Me</div><p>Interpret &amp; release</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <h2>Featured build</h2>
+    <p class="sub">Phase estimation with every result checked against exact diagonalization, using the same numerical methods as my research.</p>
+    <article class="feature">
+      <div>
+        <span class="tag domain">Adjacent field · Quantum algorithms</span>
+        <h3>qpe-check</h3>
+        <p class="version">v0.1.0 · alpha · simulators only</p>
+        <p>Quantum phase estimation (QPE) is a quantum algorithm that reads an energy of a Hamiltonian from the phase a quantum state picks up as it evolves. You give the package a small Hamiltonian matrix. It builds the qubit encoding and the QPE circuit, reports the gate cost, and checks each eigenvalue against exact diagonalization (ED, the direct numerical answer).</p>
+        <p><strong>What is checked in v0.1.0 (simulators):</strong></p>
+        <ul class="claims">
+          <li>The quantum Fourier transform (QFT) circuit, the step in QPE that turns a phase into readable bits, matches NumPy's inverse FFT (orthonormal) and Qiskit's <code>QFTGate</code> for 1 to 12 qubits.</li>
+          <li>Noiseless QPE returns the lowest four energy levels within one grid step of ED, on: known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes–Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P−, X−) sector.</li>
+          <li>For the quantum Rabi dimer, the symmetry sectors (parity × exchange) give the same levels as ED on the full model.</li>
+          <li>Honest limit: loading a classical vector of 2<sup>12</sup> numbers takes about 4,083 two-qubit gates against 132 for the QFT, so there is no speed-up for classical data.</li>
+        </ul>
+        <p>Hardware results are planned for v0.2.0.</p>
+        <div class="roles">
+          <div><b class="who me">Me</b><br>Idea, specification, physics conventions, physics checks, review of the results</div>
+          <div><b class="who ai">AI (Claude Code)</b><br>Code, tests, CI, first drafts of the documentation</div>
+        </div>
+        <span class="tag">Python</span><span class="tag">Qiskit 2.x</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">exact diagonalization</span><span class="tag">pytest</span>
+        <p class="links" style="margin-top:10px">
+          <a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">Repository →</a>
+          <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI →</a>
+          <a href="https://github.com/shivam1kamboj/qpe-check/blob/main/CLAIMS.md" target="_blank" rel="noopener noreferrer">Claims &amp; tests →</a>
+          <a href="https://github.com/shivam1kamboj/qpe-check/blob/main/AUTHORSHIP.md" target="_blank" rel="noopener noreferrer">Who did what →</a>
+        </p>
+      </div>
+      <figure class="fig">
+<pre><code>pip install qpe-check</code></pre>
+<pre><code>import qpe_check as qc
+from qpe_check import models
+
+H = models.jaynes_cummings_matrix(8)      # any Hermitian matrix of size 2^n works
+print(qc.verify(H, k=4, bits=8))          # QPE energy, exact energy, error, PASS/FAIL</code></pre>
+        <figcaption>Quickstart, from the README.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- OTHER BUILDS -->
+  <section id="builds">
+    <h2>Other builds</h2>
+    <p class="sub">Grouped by distance from my core research: the wider the range, the more each one says about learning.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="dist">Adjacent · Quantum error correction</span>
+        <h3>nonmarkov_qec</h3>
+        <p>A simulation and benchmarking library for surface-code memory under temporally correlated (non-Markovian) noise, compared against a white-noise baseline with the same per-cycle error statistics, so any difference comes from noise memory alone.</p>
+        <p><strong>Result:</strong> for correlated data-gate dephasing, the threshold stays the same across three decades of correlation time (p<sub>th</sub> ≈ 3.3×10⁻³), matching the benign class identified by Kam et al. (2025).</p>
+        <div><span class="tag">Python</span><span class="tag">Stim</span><span class="tag">PyMatching</span><span class="tag">Monte Carlo</span><span class="tag">bootstrap CIs</span></div>
+        <p class="links"><a href="https://github.com/shivam1kamboj/nonmarkov_qec" target="_blank" rel="noopener noreferrer">Repository →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a></p>
+        <div class="foot">PyPI v0.2.0</div>
+      </div>
+      <div class="card">
+        <span class="dist">Outside physics · Education technology</span>
+        <h3>PCAT: Physics Concept Analyzer</h3>
+        <p>An LLM-powered web app (Gemini) that walks students through concepts, assumptions and setup before they calculate, without giving the answer. In testing with UC Merced physics courses.</p>
+        <div><span class="tag">Flask</span><span class="tag">Google App Engine</span><span class="tag">Gemini API</span><span class="tag">prompt design</span></div>
+        <div class="foot">Status: in testing</div>
+      </div>
+      <div class="card">
+        <span class="dist">Adjacent · Quantum cryptography</span>
+        <h3>BB84 QKD Simulator</h3>
+        <p>An interactive simulation showing state disturbance and how an eavesdropper is detected.</p>
+        <div><span class="tag">Python</span><span class="tag">circuits</span></div>
+        <div class="foot"><a href="https://github.com/shivam1kamboj/QKD_interface/tree/master" target="_blank" rel="noopener noreferrer">GitHub →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Workflow skills I've written for AI agents</h2>
+    <p class="sub">Reusable instructions that make AI assistants work to a researcher's standard. Listed by name and purpose; the code isn't shown.</p>
+    <div class="skills">
+      <div class="skill"><code>project-memory</code><p>Keeps multi-session projects tied to verified foundations, so work doesn't build on assumptions already corrected.</p></div>
+      <div class="skill"><code>no-quota-review</code><p>Expert review that flags only verified, substantive flaws: no padded suggestions, and no flip-flopping on decisions already made.</p></div>
+      <div class="skill"><code>audit</code><p>Read-only diagnostic audit against stated criteria, producing a structured report.</p></div>
+      <div class="skill"><code>apply-plan</code><p>Carries out approved changes, checks the build and tests, then cleans up.</p></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    Built alongside a PhD in theoretical physics at UC Merced · <a href="index.html">Back to main portfolio</a> · <a href="https://github.com/shivam1kamboj" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+</div>
+</body>
+</html>
