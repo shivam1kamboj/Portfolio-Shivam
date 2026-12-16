@@ -123,18 +123,19 @@
   <!-- HOW I BUILD -->
   <section id="how">
     <h2>How I build with AI</h2>
-    <p class="sub">A plain account of who does what. The AI writes a large share of the implementation code. I decide what is worth building, what counts as correct, and whether it ships.</p>
+    <p class="sub">A plain account of who does what. The AI writes a large share of the implementation code. I decide what is worth building, what counts as correct, and whether it ships. I judge each tool on a real use case in a Jupyter notebook, to see whether it is simple enough to use.</p>
 
     <div class="split">
       <div class="col me">
         <h3>What I own</h3>
         <ul>
-          <li>Choosing the problem and the scientific question</li>
+          <li>Choosing the problem and the scientific question. For example, a library that checks each QPE energy against exact diagonalization and reports the gate cost before anything runs on IBM hardware.</li>
           <li>Design notes written and reviewed before each module</li>
           <li>Physics and math checks: analytic limits, matched baselines, known results</li>
-          <li>Reviewing every change before it is merged</li>
+          <li>Reviewing every change before it is merged. While the AI coding agent works, I keep my notebook open, test each change side by side, and send feedback when something is confusing or wrong.</li>
           <li>Using each tool myself as a physicist would, testing its outputs for accuracy, and sending revisions until it is easy to use</li>
-          <li>Reading the results and deciding what to claim</li>
+          <li>Reading the results and deciding what to claim. These tools are not meant for scientific novelty or publication; they are meant to be easy to use. My model is NumPy: simple to call, fast enough, and reliable.</li>
+          <li>Learning the terms and practices behind this work (testing, typing, CI) while building these libraries</li>
         </ul>
       </div>
       <div class="col ai">
@@ -166,16 +167,20 @@
       <div>
         <span class="tag domain">Adjacent field · Quantum algorithms</span>
         <h3>qpe-check</h3>
-        <p class="version">v0.1.0 · alpha · simulators only</p>
-        <p>Quantum phase estimation (QPE) is a quantum algorithm that reads an energy of a Hamiltonian from the phase a quantum state picks up as it evolves. You give the package a small Hamiltonian matrix. It builds the qubit encoding and the QPE circuit, reports the gate cost, and checks each eigenvalue against exact diagonalization (ED, the direct numerical answer).</p>
-        <p><strong>What is checked in v0.1.0 (simulators):</strong></p>
+        <p class="version">v0.2.0 · alpha · simulators and IBM hardware</p>
+        <p>Quantum phase estimation (QPE) is a quantum algorithm that reads an energy of a Hamiltonian from the phase a quantum state picks up as it evolves. You give the package a small Hamiltonian matrix. It builds the qubit encoding and the QPE circuit, reports the gate cost, and checks each eigenvalue against exact diagonalization (ED, the direct numerical answer). Working out the QPE result by hand, even for a two-level system, takes several pages of algebra. qpe-check does the same calculation in one line, in the way the FFT replaces a Fourier transform done by hand.</p>
+        <p><strong>What is checked (simulators, v0.1.0 and v0.2.0):</strong></p>
         <ul class="claims">
           <li>The quantum Fourier transform (QFT) circuit, the step in QPE that turns a phase into readable bits, matches NumPy's inverse FFT (orthonormal) and Qiskit's <code>QFTGate</code> for 1 to 12 qubits.</li>
           <li>Noiseless QPE returns the lowest four energy levels within one grid step of ED, on: known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes–Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P−, X−) sector.</li>
           <li>For the quantum Rabi dimer, the symmetry sectors (parity × exchange) give the same levels as ED on the full model.</li>
           <li>Honest limit: loading a classical vector of 2<sup>12</sup> numbers takes about 4,083 two-qubit gates against 132 for the QFT, so there is no speed-up for classical data.</li>
         </ul>
-        <p>Hardware results are planned for v0.2.0.</p>
+        <p><strong>First hardware run (v0.2.0):</strong></p>
+        <ul class="claims">
+          <li>On the IBM quantum computer <code>ibm_kingston</code>, iterative QPE of the asymmetric Hubbard dimer (a two-qubit model) returned the ground-state energy and the two singlet excited levels within the precision of the run, at 6 and 8 bits, with the same outcomes as noiseless QPE.</li>
+          <li>Honest limit: the model is tiny and the evolution was compiled from exact matrix powers, so this checks correctness on real hardware, not scale or speed over ED.</li>
+        </ul>
         <div class="roles">
           <div><b class="who me">Me</b><br>Idea, specification, physics conventions, physics checks, review of the results</div>
           <div><b class="who ai">AI (Claude Code)</b><br>Code, tests, CI, first drafts of the documentation</div>
