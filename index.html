@@ -17,6 +17,15 @@
         nav li + li { margin-top: 0; }
         .project + .project { border-top: 1px solid #bcc3c8; margin-top: 1.8rem; padding-top: 1rem; }
         .date-right { float: none; display: block; font-size: 0.9rem; font-weight: normal; }
+        li .date-right { display: inline; color: #555; }
+        li .date-right::before { content: "\00B7\00A0"; }
+        nav ul li a { padding: 12px 14px; }
+        .intro-summary { border-left: 5px solid #00BFFF; background: #f3f6f8; border-radius: 6px; padding: 0.9rem 1.2rem; margin-bottom: 1.2rem; }
+        .intro-summary p { margin: 0.3rem 0; font-size: 1.05rem; }
+        .intro-summary .profile-links { font-size: 0.95rem; }
+        .about-images { justify-content: center; gap: 24px; }
+        .about-images img.portrait-img { width: auto; height: 240px; }
+        .about-images img.schematic-img { width: auto; max-width: 70%; height: 240px; max-height: 240px; }
         .highlighted-description { margin-top: 0; }
         .highlighted-description h2 { margin-top: 0; }
         .profile-links { font-weight: bold; }
@@ -32,7 +41,8 @@
             header { padding: 20px 14px; }
             section { padding: 18px; }
             nav ul li a { padding: 10px 12px; }
-            .about-images img.portrait-img { max-width: 280px; }
+            .about-images img.portrait-img { width: auto; max-width: 220px; height: auto; }
+            .about-images img.schematic-img { width: 100%; max-width: 100%; height: auto; }
             footer a { display: inline-block; margin: 4px; }
         }
     </style>
@@ -46,25 +56,26 @@
     </header>
     <nav aria-label="Main navigation">
         <ul>
-            <li><a href="#about">About Me</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#Headline">Research</a></li>
-            <li><a href="#skills">Technical Skills</a></li>
+            <li><a href="#projects">Software &amp; Tools</a></li>
             <li><a href="#Work">Experience &amp; Teaching</a></li>
-            <li><a href="#publications">Publications &amp; Talks</a></li>
-            <li><a href="#projects">Side Projects</a></li>
-            <li><a href="software.html">Software</a></li>
-            <li><a href="#Awards">Honors &amp; Service</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#Awards">Honors</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
-            <li><a href="Pictures/SK_publications.pdf" target="_blank" rel="noopener noreferrer">Publications (PDF)</a></li>
         </ul>
     </nav>
 
     <main id="main-content">
     <section id="about">
+    <div class="intro-summary">
+        <p>I am a physics PhD candidate at UC Merced, graduating in Spring 2027. My research models coupled light-matter quantum systems using effective Hamiltonians, sparse diagonalization, and open-system dynamics. I also write scientific software in Python, including <a href="software.html#featured"><code>qpe-check</code></a>, which runs quantum phase estimation on simulators and IBM hardware and checks the eigenvalues against exact diagonalization. I am seeking research, applications, and software roles in quantum computing across industry and national laboratories.</p>
+        <p class="profile-links"><a href="software.html">See my software &amp; how I build it &rarr;</a> &middot; <a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a> &middot; <a href="mailto:skamboj4@ucmerced.edu">Email</a></p>
+    </div>
     <div class="about-images">
-        <img src="Pictures/SK_at_SJSU.jpeg" alt="Shivam Kamboj Profile" class="portrait-img" />
-        <img src="Pictures/qrd_schematic.png" alt="Quantum Rabi Dimer Schematic" class="schematic-img" />
+        <img src="Pictures/SK_at_SJSU.jpeg" alt="Shivam Kamboj" class="portrait-img" />
+        <img src="Pictures/qrd_schematic_v2.png" alt="Quantum Rabi dimer: two sites, each a qubit (splitting 2&Omega;) coupled with strength g to a cavity mode (frequency &omega;), with the cavities coupled by J" class="schematic-img" />
     </div>
         <h2>About Me</h2>
         <p>I am a theoretical physicist and Physics PhD candidate at UC Merced, working with Prof. Lin Tian on strongly coupled light&ndash;matter systems. At my core, I envision quantum systems and their behavior through effective Hamiltonian modeling and numerical methods&mdash;combining analytical techniques with sparse exact diagonalization and time-evolution solvers to uncover the spectrum, symmetries, and dynamics of closed and open quantum systems.</p>
@@ -142,7 +153,7 @@
 
         <h4>Guest Lectures <span class="date-right">| UC Merced</span></h4>
         <ul>
-            <li><strong>Fluid Dynamics (PHYS 18)</strong>: pressure in a fluid and Pascal&rsquo;s law. Instructor of record and observing faculty: John Wilson <span class="date-right">2026</span></li>
+            <li><strong>Fluid Dynamics (PHYS 18)</strong>: pressure in a fluid and Pascal&rsquo;s law. Instructor of record and observing faculty: Prof. John Wilson <span class="date-right">2026</span></li>
             <li><strong>Computational Physics (PHYS 281)</strong>: spectral methods for wave and Schr&ouml;dinger PDEs. Course instructor and observing faculty: Prof. David Strubbe <span class="date-right">2026</span></li>
             <li><strong>Computational Physics (PHYS 281)</strong>: Romberg integration. <span class="date-right">2026</span></li>
             <li><strong>Introductory Physics II (PHYS 09)</strong>: Faraday&rsquo;s law of induction. Course instructor and observing faculty: Prof. Jay Sharping <span class="date-right">2026</span></li>
@@ -183,8 +194,8 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
     </section>
 
     <section id="projects">
-        <h2>Computational Physics &amp; Side Projects</h2>
-        <p><em>Alongside my core research in Hamiltonian modeling, I build interactive simulations and side software projects to explore physical models and support teaching.</em></p>
+        <h2>Software &amp; Tools</h2>
+        <p><em>Alongside my core research in Hamiltonian modeling, I build open-source quantum software, numerical simulations, and teaching tools, and check every result against exact or analytic answers.</em></p>
 
         <div class="project">
             <h3>Quantum Rabi Dimer Simulation Interface</h3>
@@ -198,7 +209,7 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
 
         <div class="project">
             <h3>qpe-check: Verified Quantum Phase Estimation</h3>
-            <p>Open-source Python package (<a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI</a>; v0.1.0) that builds qubit encodings and quantum phase estimation circuits for small Hamiltonians and checks each eigenvalue against exact diagonalization. Tested on simulators with known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes&ndash;Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P&minus;, X&minus;) sector (Python, Qiskit 2.x, NumPy, SciPy, pytest).</p>
+            <p>Open-source Python package (<a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI</a>; v0.2.0) that builds qubit encodings and quantum phase estimation circuits for small Hamiltonians and checks each eigenvalue against exact diagonalization. Tested on simulators with known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes&ndash;Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P&minus;, X&minus;) sector. Version 0.2.0 adds a first hardware run: on IBM&rsquo;s <code>ibm_kingston</code>, iterative QPE of the asymmetric Hubbard dimer (two qubits) returned the ground-state energy and the two singlet excited levels within the precision of the run, at 6 and 8 bits (Python, Qiskit 2.x, NumPy, SciPy, pytest). <a href="software.html#featured">Details and limits &rarr;</a></p>
         </div>
 
         <div class="project">
@@ -220,7 +231,7 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
       <section id="Awards">
         <h2>Honors &amp; Awards</h2>
     <ul class="no-bullets">
-        <li><strong>Outstanding Graduate Teaching <a href="Certificates.html">Award</a></strong>, UC Merced <span class="date-right">2026</span></li>
+        <li><strong>Outstanding Graduate Teaching Award</strong>, UC Merced (<a href="Certificates.html">certificate</a>) <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Summer Fellowship ($7,000)</strong>, UC Merced <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Travel Fellowship ($750)</strong>, UC Merced <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Summer Fellowship ($7,000)</strong>, UC Merced <span class="date-right">2025</span></li>
