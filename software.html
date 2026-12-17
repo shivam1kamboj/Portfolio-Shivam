@@ -167,16 +167,16 @@
       <div>
         <span class="tag domain">Adjacent field · Quantum algorithms</span>
         <h3>qpe-check</h3>
-        <p class="version">v0.2.0 · alpha · simulators and IBM hardware</p>
+        <p class="version">v0.2.1 · alpha · simulators and IBM hardware</p>
         <p>Quantum phase estimation (QPE) is a quantum algorithm that reads an energy of a Hamiltonian from the phase a quantum state picks up as it evolves. You give the package a small Hamiltonian matrix. It builds the qubit encoding and the QPE circuit, reports the gate cost, and checks each eigenvalue against exact diagonalization (ED, the direct numerical answer). Working out the QPE result by hand, even for a two-level system, takes several pages of algebra. qpe-check does the same calculation in one line, in the way the FFT replaces a Fourier transform done by hand.</p>
-        <p><strong>What is checked (simulators, v0.1.0 and v0.2.0):</strong></p>
+        <p><strong>What is checked (simulators, v0.1.0–v0.2.1):</strong></p>
         <ul class="claims">
           <li>The quantum Fourier transform (QFT) circuit, the step in QPE that turns a phase into readable bits, matches NumPy's inverse FFT (orthonormal) and Qiskit's <code>QFTGate</code> for 1 to 12 qubits.</li>
           <li>Noiseless QPE returns the lowest four energy levels within one grid step of ED, on: known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes–Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P−, X−) sector.</li>
           <li>For the quantum Rabi dimer, the symmetry sectors (parity × exchange) give the same levels as ED on the full model.</li>
           <li>Honest limit: loading a classical vector of 2<sup>12</sup> numbers takes about 4,083 two-qubit gates against 132 for the QFT, so there is no speed-up for classical data.</li>
         </ul>
-        <p><strong>First hardware run (v0.2.0):</strong></p>
+        <p><strong>First hardware run (v0.2.0 / v0.2.1):</strong></p>
         <ul class="claims">
           <li>On the IBM quantum computer <code>ibm_kingston</code>, iterative QPE of the asymmetric Hubbard dimer (a two-qubit model) returned the ground-state energy and the two singlet excited levels within the precision of the run, at 6 and 8 bits, with the same outcomes as noiseless QPE.</li>
           <li>Honest limit: the model is tiny and the evolution was compiled from exact matrix powers, so this checks correctness on real hardware, not scale or speed over ED.</li>
@@ -213,10 +213,10 @@ print(qc.verify(H, k=4, bits=8))          # QPE energy, exact energy, error, PAS
       <div class="card">
         <span class="dist">Adjacent · Quantum error correction</span>
         <h3>nonmarkov_qec</h3>
-        <p>A simulation and benchmarking library for surface-code memory under temporally correlated (non-Markovian) noise, compared against a white-noise baseline with the same per-cycle error statistics, so any difference comes from noise memory alone.</p>
-        <p><strong>Result:</strong> for correlated data-gate dephasing, the threshold stays the same across three decades of correlation time (p<sub>th</sub> ≈ 3.3×10⁻³), matching the benign class identified by Kam et al. (2025).</p>
+        <p>A simulation and benchmarking library on Stim and PyMatching for rotated surface-code memory under time-correlated (Ornstein–Uhlenbeck and 1/f) noise parameterized from device measurements, compared against a statistically matched white-noise baseline.</p>
+        <p><strong>Results:</strong> Per-qubit correlated dephasing leaves the threshold invariant (p<sub>th</sub> ≈ 3.3×10⁻³, matching Kam et al. 2025). Adding correlated readout, two-qubit gates, and patch-wide noise (v0.2.0) lowers the threshold from 0.153% to 0.117% when shared across the patch; comparing blind, oracle, and correlation-aware MWPM decoders shows no measurable recovery.</p>
         <div><span class="tag">Python</span><span class="tag">Stim</span><span class="tag">PyMatching</span><span class="tag">Monte Carlo</span><span class="tag">bootstrap CIs</span></div>
-        <p class="links"><a href="https://github.com/shivam1kamboj/nonmarkov_qec" target="_blank" rel="noopener noreferrer">Repository →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a></p>
+        <p class="links"><a href="https://github.com/shivam1kamboj/nonmarkov_qec" target="_blank" rel="noopener noreferrer">Repository →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results.md" target="_blank" rel="noopener noreferrer">Benchmarks v1 →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results_v2.md" target="_blank" rel="noopener noreferrer">v2 →</a></p>
         <div class="foot">PyPI v0.2.0</div>
       </div>
       <div class="card">
