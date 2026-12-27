@@ -3,47 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shivam Kamboj, Theoretical Physics PhD candidate at UC Merced specializing in effective Hamiltonian modeling, exact diagonalization, and the spectrum and dynamics of closed and open quantum systems.">
-    <title>Shivam Kamboj — Theoretical Physics &amp; Quantum Systems</title>
+    <meta name="description" content="Shivam Kamboj, Theoretical Physics PhD candidate at UC Merced specializing in effective Hamiltonian analysis, sparse numerical methods, and HPC simulations of closed and open quantum systems.">
+    <title>Shivam Kamboj — Theoretical Physics &amp; HPC Simulation</title>
     <link rel="stylesheet" type="text/css" href="style.css">
     <style>
         /* Small refinements; the existing stylesheet and assets remain in use. */
         * { box-sizing: border-box; }
+        body { max-width: none; width: 100%; margin: 0; padding: 0; }
+        header { padding: 20px 18px; }
         a { overflow-wrap: anywhere; }
         a:focus-visible { outline: 3px solid #0082a8; outline-offset: 4px; }
         section { scroll-margin-top: 20px; }
-        section p, section li { max-width: 95ch; }
         li + li { margin-top: 0.45rem; }
         nav li + li { margin-top: 0; }
         .project + .project { border-top: 1px solid #bcc3c8; margin-top: 1.8rem; padding-top: 1rem; }
         .date-right { float: none; display: block; font-size: 0.9rem; font-weight: normal; }
         li .date-right { display: inline; color: #555; }
         li .date-right::before { content: "\00B7\00A0"; }
-        nav ul li a { padding: 12px 14px; }
-        .intro-summary { border-left: 5px solid #00BFFF; background: #f3f6f8; border-radius: 6px; padding: 0.9rem 1.2rem; margin-bottom: 1.2rem; }
-        .intro-summary p { margin: 0.3rem 0; font-size: 1.05rem; }
-        .intro-summary .profile-links { font-size: 0.95rem; }
-        .about-images { justify-content: center; gap: 24px; }
-        .about-images img.portrait-img { width: auto; height: 240px; }
-        .about-images img.schematic-img { width: auto; max-width: 70%; height: 240px; max-height: 240px; }
+        nav ul li a { padding: 12px 16px; }
+        .page-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: start; width: 100%; margin: 0; padding: 18px; }
+        .page-layout main { min-width: 0; }
+        .page-layout main section:first-child { margin-top: 0; }
+        .page-layout main section:last-child { margin-bottom: 0; }
+        .profile-sidebar { position: sticky; top: 16px; background: #333; color: #f4f4f4; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 14px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25); }
+        .profile-sidebar img.portrait-img { width: 100%; height: auto; display: block; border-radius: 6px; margin-bottom: 12px; }
+        .sidebar-links { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.45; }
+        .sidebar-links li + li { margin-top: 0.38rem; }
+        .sidebar-links .sidebar-meta { color: #cfd6dd; font-size: 0.86rem; padding-bottom: 0.35rem; margin-bottom: 0.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+        .sidebar-links a { color: #5cd6ff; text-decoration: none; }
+        .sidebar-links a:hover { color: #ffffff; text-decoration: underline; }
+        .sidebar-links a:focus-visible { outline-color: #5cd6ff; }
+        #about h2 { margin-top: 0; }
+        #about p:last-child { margin-bottom: 0; }
+        .research-schematic { margin: 1.1rem 0; padding: 0.85rem 1rem; background: #ffffff; border: 1px solid #d5dce0; border-radius: 8px; text-align: center; }
+        .research-schematic img { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; }
+        .research-schematic figcaption { margin-top: 0.45rem; font-size: 0.9rem; color: #444; }
         .highlighted-description { margin-top: 0; }
         .highlighted-description h2 { margin-top: 0; }
         .profile-links { font-weight: bold; }
         pre { overflow-x: auto; padding: 0.75rem; background: #e0e4e7; border-radius: 4px; }
         .feedback-block { margin-top: 1.2rem; padding: 1rem 1.2rem; border-left: 5px solid #00BFFF; background: #f3f6f8; border-radius: 6px; }
         .feedback-block h5 { margin: 0 0 0.6rem; font-size: 1rem; }
-        .feedback-block img { width: 100%; height: auto; border-radius: 6px; background: #fff; display: block; margin: 0.6rem 0; }
+        .feedback-block img { width: 100%; max-width: 780px; height: auto; border-radius: 6px; background: #fff; display: block; margin: 0.6rem 0; }
         .feedback-verify { font-size: 0.92rem; color: #444; }
         .skip-link { position: absolute; left: -10000px; }
         .skip-link:focus { position: relative; left: 0; display: block; background: white; color: #222; padding: 12px; }
+        @media (max-width: 820px) {
+            .page-layout { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+            .profile-sidebar { position: static; display: flex; align-items: center; gap: 16px; padding: 12px 14px; }
+            .profile-sidebar img.portrait-img { width: 108px; flex-shrink: 0; margin-bottom: 0; }
+        }
         @media (max-width: 768px) {
-            body { padding: 12px; }
-            header { padding: 20px 14px; }
+            header { padding: 18px 12px; }
             section { padding: 18px; }
             nav ul li a { padding: 10px 12px; }
-            .about-images img.portrait-img { width: auto; max-width: 220px; height: auto; }
-            .about-images img.schematic-img { width: 100%; max-width: 100%; height: auto; }
-            footer a { display: inline-block; margin: 4px; }
         }
     </style>
 </head>
@@ -51,66 +64,72 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
         <h1>Shivam Kamboj</h1>
-        <p>PhD Candidate, Physics (Theoretical Quantum Physics) | University of California, Merced | Expected graduation: Spring 2027</p>
-        <p><em>Theoretical physicist specializing in effective Hamiltonian modeling, numerical methods, and the spectrum and dynamics of closed and open quantum systems</em></p>
+        <p>Ph.D. Candidate in Physics | University of California, Merced | Expected Spring 2027</p>
+        <p><em>Theoretical physicist specializing in effective Hamiltonian analysis and large-scale HPC simulations</em></p>
     </header>
     <nav aria-label="Main navigation">
         <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#Headline">Research</a></li>
-            <li><a href="#projects">Software &amp; Tools</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#Work">Experience &amp; Teaching</a></li>
             <li><a href="#publications">Publications</a></li>
+            <li><a href="#projects">Software &amp; Tools</a></li>
             <li><a href="#Awards">Honors</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
         </ul>
     </nav>
 
+    <div class="page-layout">
+    <aside class="profile-sidebar" aria-label="Profile and quick links">
+        <img src="Pictures/SK_at_SJSU.jpeg" alt="Shivam Kamboj" class="portrait-img" />
+        <ul class="sidebar-links">
+            <li class="sidebar-meta">UC Merced &middot; Physics Ph.D.</li>
+            <li><a href="mailto:skamboj4@ucmerced.edu">skamboj4@ucmerced.edu</a></li>
+            <li><a href="mailto:shivam1kamboj@gmail.com">shivam1kamboj@gmail.com</a></li>
+            <li><a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">Academic CV (PDF)</a></li>
+            <li><a href="software.html" target="_blank" rel="noopener noreferrer"> Software build</a></li>
+            <li><a href="https://github.com/shivam1kamboj" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/shivam1kamboj" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+    </aside>
+
     <main id="main-content">
     <section id="about">
-    <div class="intro-summary">
-        <p>I am a physics PhD candidate at UC Merced, graduating in Spring 2027. My research models coupled light-matter quantum systems using effective Hamiltonians, sparse diagonalization, and open-system dynamics. I also write scientific software in Python, including <a href="software.html#featured"><code>qpe-check</code></a>, which runs quantum phase estimation on simulators and IBM hardware and checks the eigenvalues against exact diagonalization. I am seeking research, applications, and software roles in quantum computing across industry and national laboratories.</p>
-        <p class="profile-links"><a href="software.html">See my software &amp; how I build it &rarr;</a> &middot; <a href="Pictures/Shivam_Kamboj_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a> &middot; <a href="mailto:skamboj4@ucmerced.edu">Email</a></p>
-    </div>
-    <div class="about-images">
-        <img src="Pictures/SK_at_SJSU.jpeg" alt="Shivam Kamboj" class="portrait-img" />
-        <img src="Pictures/qrd_schematic_v2.png" alt="Quantum Rabi dimer: two sites, each a qubit (splitting 2&Omega;) coupled with strength g to a cavity mode (frequency &omega;), with the cavities coupled by J" class="schematic-img" />
-    </div>
-        <h2>About Me</h2>
-        <p>In my doctoral work with Prof. Lin Tian at UC Merced, I study strongly coupled light&ndash;matter systems by combining analytical effective Hamiltonians with sparse exact diagonalization and time-evolution solvers to determine their spectra, symmetries, and open-system dynamics.</p>
-        <p>My dissertation asks whether two coupled cavity&ndash;qubit systems can host a qubit encoded in hybrid light&ndash;matter (polariton) states through their static Hamiltonian, without continuous driving or engineered dissipation. I analyze the spectrum, symmetries, and closed- and open-system dynamics of this quantum Rabi dimer, and use electromagnetic simulations to assess a proposed superconducting-circuit realization.</p>
-        <p>Alongside my dissertation, I collaborate on Hamiltonian models of coupled magnon&ndash;photon systems at UC Merced, studied non-Hermitian spin-torque oscillator arrays during my M.S. at SJSU, and developed Python software for superconducting-qudit control and process tomography at Lawrence Livermore National Laboratory. I also teach physics as a Teaching Assistant and guest lecturer in Computational Physics, and build open-source quantum software and educational tools.</p>
-        <p>I am seeking research, applications, and software opportunities in theoretical quantum physics, computational physics, and quantum information across industry, national laboratories, and academia.</p>
-        <p class="profile-links"><a href="#Headline">Explore my research</a> &middot; <a href="mailto:skamboj4@ucmerced.edu">Get in touch</a></p>
+        <h2>About</h2>
+        <p>I work with Prof. Lin Tian at UC Merced on analytical and numerical models of strongly coupled physical systems. Across my research, I reduce microscopic interactions to effective Hamiltonians and compute their spectra, symmetries, and open-system dynamics using analytical transformations, sparse matrix diagonalization, and high-performance computing (HPC) cluster simulations.</p>
+        <p>Alongside my dissertation on coupled light&ndash;matter systems, I collaborate on magnon&ndash;photon resonator models at UC Merced, published first-author work on non-Hermitian spin-torque oscillator arrays in <em>Physical Review B</em> during my M.S. at San Jose State University, and developed Python software for superconducting-qudit control and linear-inversion process tomography at Lawrence Livermore National Laboratory. Drawing on my research and teaching experience, I also design open-source Python packages and web tools through specification-driven agentic workflows, assessing numerical accuracy and user experience in Jupyter notebooks and interactive demos.</p>
+        <p>I am open to postdoctoral, research, scientific software, and quantitative modeling roles across industry, national laboratories, and academia that build on analytical problem solving, mathematical modeling, and large-scale simulation.</p>
     </section>
 
     <section id="Headline">
         <div class="highlighted-description">
             <h2>Current Research</h2>
-            <h3>Quantum Rabi dimer: from coupled cavities to polariton qubits</h3>
-            <p>Coupling two cavities changes their collective photon modes. In my doctoral work, I examine how the softening of one mode reshapes the low-energy spectrum into hybrid light&ndash;matter (polariton) states, and characterize the parameter regime in which an isolated even&ndash;odd polariton doublet forms a candidate qubit codespace.</p>
-            <p>The central question is how much of this structure can arise from a static Hamiltonian, without an external drive or engineered dissipation to stabilize it.</p>
+            <h3>Spectral analysis and dynamics of the quantum Rabi dimer</h3>
+            <p>Consider two coupled cavities with inter-cavity coupling <em>J</em>, in which each cavity mode of frequency &omega; interacts at strength <em>g</em> with a local two-level system of splitting 2&Omega;. Expressing the cavities in collective normal coordinates shows that inter-cavity coupling softens one bosonic mode and reshapes the low-energy spectrum into hybrid light&ndash;matter (polariton) states.</p>
+            <p>My dissertation determines the parameter regime in which this static Hamiltonian produces an isolated even&ndash;odd polariton doublet suitable for a candidate qubit encoding, without continuous external driving or engineered dissipation.</p>
         </div>
+        <figure class="research-schematic">
+            <img src="Pictures/qrd_schematic_v2.png" alt="Quantum Rabi dimer: two sites, each a qubit (splitting 2&Omega;) coupled with strength g to a cavity mode (frequency &omega;), with the cavities coupled by J" />
+            <figcaption>Schematic of the two-site quantum Rabi dimer: local qubit splitting 2&Omega;, cavity frequency &omega;, light&ndash;matter coupling <em>g</em>, and inter-cavity coupling <em>J</em>.</figcaption>
+        </figure>
         <ul>
-            <li><strong>Spectrum and state structure.</strong> I combine normal-mode analysis with sparse exact diagonalization to identify low-energy doublets, resolve crossings using parity and site-exchange symmetry, and track states as the coupling changes.</li>
-            <li><strong>Closed- and open-system dynamics.</strong> I calculate coherent state evolution, macroscopic entanglement, and photon distributions, and study how photon loss affects the proposed encoding. This separates unitary Hamiltonian evolution within the doublet from decoherence and leakage.</li>
-            <li><strong>Circuit feasibility.</strong> I use COMSOL electromagnetic simulations and circuit models to extract mode frequencies, capacitances, impedances, and inductive participation. These calculations test which features of the theoretical model a proposed superconducting layout can realize and identify the remaining coupling constraints.</li>
+            <li><strong>Symmetry-resolved spectrum.</strong> Normal-mode analysis and sparse exact diagonalization resolve low-energy states by total parity and site-exchange symmetry, distinguish true and avoided level crossings, and track the doublet splitting as the couplings vary.</li>
+            <li><strong>Closed- and open-system HPC dynamics.</strong> Unitary and Lindblad master-equation simulations on SLURM HPC clusters, paired with Fock-space truncation convergence checks, determine coherent state evolution, macroscopic entanglement, photon statistics, and the effects of photon loss and state leakage outside the doublet.</li>
+            <li><strong>Superconducting-circuit feasibility.</strong> COMSOL electromagnetic simulations and circuit models extract mode frequencies, capacitances, impedances, and inductive participation for a proposed circuit layout, testing which theoretical coupling regimes are accessible and identifying the remaining circuit constraints.</li>
         </ul>
-        <p><strong>Status:</strong> Two manuscripts in preparation, covering the quantum Rabi dimer and its proposed superconducting-circuit realization. The circuit work is a modeling and feasibility study; experimental realization remains a future step.</p>
-        <p>The numerical work runs on SLURM clusters, with convergence checks and a version-controlled record of model conventions, simulation results, and open questions. An interactive simulation interface supports exploration of the model; unpublished code and results are available to discuss in interviews.</p>
+        <p><strong>Status:</strong> Two manuscripts are in preparation covering the spectral and dynamical analysis of the quantum Rabi dimer and the modeling of its proposed superconducting-circuit realization. The circuit work is a modeling and feasibility study; experimental fabrication remains a future step. Simulation workflows and unpublished results are available to discuss in interviews.</p>
     </section>
 
     <section id="skills">
         <h2>Technical Skills</h2>
         <div class="skills-grid">
             <ul>
-                <li><strong>Theoretical physics &amp; Hamiltonian modeling:</strong> Effective Hamiltonians for light&ndash;matter, magnon&ndash;photon, and driven spin systems; normal-mode and Bogoliubov analysis; symmetry-resolved spectra; polariton-based qubit encodings; and closed- and open-system quantum dynamics.</li>
-                <li><strong>Numerical methods:</strong> Sparse exact diagonalization, eigenstate tracking, unitary and master-equation time evolution, spectral and finite-difference PDE methods, convergence analysis, model fitting, and SLURM/HPC parameter sweeps.</li>
-                <li><strong>Circuit modeling:</strong> COMSOL electromagnetic simulation, capacitance and impedance extraction, and inductive participation analysis.</li>
-                <li><strong>Control and characterization:</strong> Pulse-level superconducting-qudit control, linear-inversion quantum process tomography, and Ramsey and T1/T2 analysis.</li>
-                <li><strong>Quantum error correction:</strong> Stabilizer simulation, correlated-noise models, Monte Carlo benchmarking, Stim, and PyMatching.</li>
-                <li><strong>Software:</strong> Python, NumPy, SciPy, QuTiP, Qiskit, Matplotlib, Flask, Git, Linux, pytest, and LaTeX; JavaScript and Google Cloud for web applications.</li>
+                <li><strong>Effective Hamiltonians &amp; analytical modeling:</strong> Microscopic and effective Hamiltonians for light&ndash;matter, magnon&ndash;photon, and driven spin systems; normal-mode, Bogoliubov, and symmetry reductions; closed- and open-system quantum dynamics; and correlated stochastic noise.</li>
+                <li><strong>Numerical methods &amp; HPC simulation:</strong> Sparse exact diagonalization, eigenstate tracking, unitary and master-equation time evolution, spectral and finite-difference PDE methods, Monte Carlo and bootstrap inference, convergence analysis, model fitting, and SLURM/HPC cluster parameter sweeps.</li>
+                <li><strong>Circuit &amp; electromagnetic modeling:</strong> COMSOL RF and AC/DC simulation, mode-frequency, capacitance, and impedance extraction, and inductive participation analysis.</li>
+                <li><strong>Control, inverse problems &amp; characterization:</strong> Pulse-level superconducting-qudit control, linear-inversion quantum process tomography (pseudo-inverse reconstruction), and automated Ramsey and T1/T2 fitting.</li>
+                <li><strong>Quantum algorithms &amp; error correction:</strong> Quantum phase estimation (Qiskit 2.x), Pauli and bosonic encodings, stabilizer simulation, correlated-noise models, Monte Carlo benchmarking, Stim, and PyMatching.</li>
+                <li><strong>Scientific software &amp; agentic workflows:</strong> Python (NumPy, SciPy, QuTiP, Qiskit, Matplotlib, Flask), Jupyter notebooks, pytest, Git, GitHub Actions CI, Linux, and LaTeX; specification-driven agentic AI workflows, JavaScript, and Google Cloud for interactive web applications.</li>
             </ul>
         </div>
     </section>
@@ -120,8 +139,8 @@
 
         <h3>Doctoral Researcher <span class="date-right">Tian Group, UC Merced &middot; May 2023&ndash;Present</span></h3>
         <ul>
-            <li>Develop analytical and computational models of ultrastrong light&ndash;matter coupling in the quantum Rabi dimer with Prof. Lin Tian, connecting effective Hamiltonian structure and symmetries to energy spectra, collective modes, and polariton-qubit dynamics.</li>
-            <li>Build sparse exact-diagonalization and closed/open-system simulation workflows for cluster computing, and assess a proposed superconducting circuit implementation through electromagnetic and circuit modeling.</li>
+            <li>Formulate effective Hamiltonians and symmetry-resolved sparse exact-diagonalization solvers for ultrastrongly coupled cavity&ndash;qubit systems with Prof. Lin Tian.</li>
+            <li>Execute convergence-checked closed- and open-system simulation workflows on SLURM HPC clusters (Python, QuTiP) and perform COMSOL electromagnetic parameter extraction for a proposed superconducting-circuit layout.</li>
         </ul>
 
         <h3>Research Collaborator, Experimental Quantum Optics <span class="date-right">Sharping Group, UC Merced &middot; 2024&ndash;Present</span></h3>
@@ -195,7 +214,7 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
 
     <section id="projects">
         <h2>Software &amp; Tools</h2>
-        <p><em>Alongside my core research in Hamiltonian modeling, I build open-source quantum software, numerical simulations, and teaching tools, and check every result against exact or analytic answers.</em></p>
+        <p><em>Guided by my research and teaching experience, I identify workflows where cleaner software improves user experience and build open-source Python packages and web interfaces using specification-driven agentic workflows. Every tool is verified against exact or analytic baselines and assessed hands-on through Jupyter notebooks and interactive use-case demos.</em></p>
 
         <div class="project">
             <h3>Quantum Rabi Dimer Simulation Interface</h3>
@@ -209,7 +228,7 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
 
         <div class="project">
             <h3>qpe-check: Verified Quantum Phase Estimation</h3>
-            <p>Open-source Python package (<a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI</a>; v0.2.1) that builds qubit encodings and quantum phase estimation circuits for small Hamiltonians and checks each eigenvalue against exact diagonalization. Tested on simulators with known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes&ndash;Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P&minus;, X&minus;) sector. Adds a first hardware run: on IBM&rsquo;s <code>ibm_kingston</code>, iterative QPE of the asymmetric Hubbard dimer (two qubits) returned the ground-state energy and the two singlet excited levels within the precision of the run, at 6 and 8 bits (Python, Qiskit 2.x, NumPy, SciPy, pytest). <a href="software.html#featured">Details and limits &rarr;</a></p>
+            <p>Open-source Python package (<a href="https://github.com/shivam1kamboj/qpe-check" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://pypi.org/project/qpe-check/" target="_blank" rel="noopener noreferrer">PyPI</a>; v0.2.1) that builds qubit encodings and quantum phase estimation circuits for small Hamiltonians and checks each eigenvalue against exact diagonalization. Tested on simulators with known phases (3 qubits), the Ising chain (3 sites), the Heisenberg dimer, Jaynes&ndash;Cummings (cutoff 8), the N<sub>c</sub> = 4 truncation of the Rabi dimer, and its N<sub>c</sub> = 2 (P&minus;, X&minus;) sector. Adds a first hardware run: on IBM&rsquo;s <code>ibm_kingston</code>, iterative QPE of the asymmetric Hubbard dimer (two qubits) returned the ground-state energy and the two singlet excited levels within the precision of the run, at 6 and 8 bits (Python, Qiskit 2.x, NumPy, SciPy, pytest).</p>
         </div>
 
         <div class="project">
@@ -225,17 +244,18 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
                 <li><strong>Neural Network Digit Recognition:</strong> Feedforward neural network for MNIST handwritten-digit recognition in TensorFlow/Keras, 97.6% test accuracy (<a href="https://github.com/shivam1kamboj/Neural-Network-basics" target="_blank" rel="noopener noreferrer">GitHub</a>).</li>
             </ul>
         </div>
-        <p class="profile-links"><a href="software.html">More on these builds, and how I use AI to build them &rarr;</a></p>
+        <p class="profile-links"><a href="software.html">More on these builds, my agentic workflow, and notebook/demo evaluation &rarr;</a></p>
     </section>
 
       <section id="Awards">
         <h2>Honors &amp; Awards</h2>
+        <p class="profile-links"><a href="Certificates.html">View award &amp; competition certificates &rarr;</a></p>
     <ul class="no-bullets">
-        <li><strong>Outstanding Graduate Teaching Award</strong>, UC Merced (<a href="Certificates.html">certificate</a>) <span class="date-right">2026</span></li>
+        <li><strong>Outstanding Graduate Teaching Award</strong>, UC Merced <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Summer Fellowship ($7,000)</strong>, UC Merced <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Travel Fellowship ($750)</strong>, UC Merced <span class="date-right">2026</span></li>
         <li><strong>Physics Graduate Group Summer Fellowship ($7,000)</strong>, UC Merced <span class="date-right">2025</span></li>
-        <li><strong>Outstanding Teaching Assistant Award ($1,000)</strong>, San Jose State University (<a href="Certificates.html">certificate</a>) <span class="date-right">2022</span></li>
+        <li><strong>Outstanding Teaching Assistant Award ($1,000)</strong>, San Jose State University <span class="date-right">2022</span></li>
         <li><strong>First Position, "Tech-Invent" Competition</strong> &mdash; Presentation of a Silicon Particle Detector <span class="date-right">2017</span></li>
     </ul>
         <h3>Workshops &amp; Service</h3>
@@ -244,16 +264,15 @@ target="_blank" rel="noopener noreferrer">DOI: 10.1103/PhysRevB.109.094436</a></
         <li><strong>Physics Delegate, Graduate Student Association</strong>, UC Merced <span class="date-right">2024</span></li>
         <li><strong>Member, Graduate Dean Advisory Council on Diversity (GDACD)</strong>, UC Merced <span class="date-right">2023</span></li>
         <li><strong>Attendee, Real World Quantum Computing Workshop</strong>, Lawrence Livermore National Lab <span class="date-right">2023</span></li>
-        <li><strong>Mentor, Learning Assistant - Reflection, Guidance and Exploration (LA-RGE) Program</strong> (<a href="Certificates.html">certificate</a>) <span class="date-right">2022</span></li>
+        <li><strong>Mentor, Learning Assistant - Reflection, Guidance and Exploration (LA-RGE) Program</strong> <span class="date-right">2022</span></li>
         <li><strong>Participant, IBM Quantum Challenge</strong> (online) <span class="date-right">2020</span></li>
     </ul>
     </section>
 
     </main>
+    </div>
     <footer id="contact">
-        <p>Contact me at: <a href="mailto:shivam1kamboj@gmail.com">shivam1kamboj@gmail.com</a> or <a href="mailto:skamboj4@ucmerced.edu">skamboj4@ucmerced.edu</a> |
-        <a href="https://github.com/shivam1kamboj" target="_blank" rel="noopener noreferrer">GitHub</a> |
-        <a href="https://www.linkedin.com/in/shivam1kamboj" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        <p>&copy; Shivam Kamboj &middot; Department of Physics, University of California, Merced</p>
     </footer>
 </body>
 </html>

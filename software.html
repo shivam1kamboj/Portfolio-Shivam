@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Software built alongside a theoretical physics PhD: qpe-check, nonmarkov_qec and PCAT, with a plain account of how AI was used.">
+<meta name="description" content="Scientific software built alongside a theoretical physics PhD through specification-driven agentic workflows, verified against exact baselines, and evaluated in Jupyter notebooks and interactive demos.">
 <title>Builds &amp; Tools — Shivam Kamboj</title>
 <style>
   :root {
@@ -110,8 +110,8 @@
   <!-- HERO -->
   <header class="hero">
     <div class="eyebrow">Beyond the dissertation</div>
-    <h1>Learning new fields fast, and building <span>with AI, carefully.</span></h1>
-    <p class="lead">My research is the spectral and dynamical analysis of effective Hamiltonians. Outside that work I learn neighbouring fields, and some well outside physics, by building real tools in them. AI coding models are one of the tools I use for that. This page shows what I made, exactly what the AI did, and the practices I use to keep the results correct.</p>
+    <h1>Domain-guided software, built with <span>agentic workflows.</span></h1>
+    <p class="lead">My core research is effective Hamiltonian analysis and HPC simulation. Drawing on my research and teaching experience, I decide what software is worth building to improve user experience on tedious calculations or multi-step concepts. I direct AI coding agents from written specifications and analytic checks, and assess every tool myself in Jupyter notebooks and interactive use-case demos.</p>
     <div class="stats">
       <div class="stat"><b>2 packages</b><small>on PyPI: qpe-check, nonmarkov-qec</small></div>
       <div class="stat"><b>In testing</b><small>PCAT, with UC Merced physics courses</small></div>
@@ -122,40 +122,40 @@
   <main>
   <!-- HOW I BUILD -->
   <section id="how">
-    <h2>How I build with AI</h2>
-    <p class="sub">A plain account of who does what. The AI writes a large share of the implementation code. I decide what is worth building, what counts as correct, and whether it ships. I judge each tool on a real use case in a Jupyter notebook, to see whether it is simple enough to use.</p>
+    <h2>How I run an agentic workflow</h2>
+    <p class="sub">A plain account of who does what. AI coding agents write a large share of the implementation code under written specifications and custom review skills. Based on my experience as a physicist and instructor, I decide what software will genuinely improve user experience, verify every result against exact baselines, and evaluate usability in Jupyter notebooks and working use-case demos before release.</p>
 
     <div class="split">
       <div class="col me">
         <h3>What I own</h3>
         <ul>
-          <li>Choosing the problem and the scientific question. For example, a library that checks each QPE energy against exact diagonalization and reports the gate cost before anything runs on IBM hardware.</li>
-          <li>Design notes written and reviewed before each module</li>
-          <li>Physics and math checks: analytic limits, matched baselines, known results</li>
-          <li>Reviewing every change before it is merged. While the AI coding agent works, I keep my notebook open, test each change side by side, and send feedback when something is confusing or wrong.</li>
-          <li>Using each tool myself as a physicist would, testing its outputs for accuracy, and sending revisions until it is easy to use</li>
-          <li>Reading the results and deciding what to claim. These tools are not meant for scientific novelty or publication; they are meant to be easy to use. My model is NumPy: it is simple to call, fast enough, and reliable.</li>
-          <li>Learning the terms and practices behind this work (testing, typing, CI) while building these libraries</li>
+          <li>Deciding what to build from domain experience: identifying calculations or workflows where cleaner tooling improves user experience (for example, checking each QPE energy against exact diagonalization and reporting gate cost in one call before running on IBM hardware).</li>
+          <li>Writing design notes, mathematical conventions, and reusable agentic workflow skills before each module is built.</li>
+          <li>Physics and math verification: analytic limits, symmetry reductions, and statistically matched baselines.</li>
+          <li>Assessing every change in Jupyter notebooks: while the coding agent works, I test each function side by side on real cases in a notebook and send revisions whenever an interface or output is unclear or inaccurate.</li>
+          <li>Building interactive use-case demos (web workbenches and end-to-end example notebooks) and testing them as an end user until the workflow is simple and reliable.</li>
+          <li>Reading the results and stating honest limits. These tools are built for clarity and day-to-day usability; my model is NumPy: simple to call, fast enough, and reliable.</li>
+          <li>Adopting standard software engineering practices (automated testing, typing, CI, packaging) across releases.</li>
         </ul>
       </div>
       <div class="col ai">
-        <h3>What AI speeds up</h3>
+        <h3>What AI agents speed up</h3>
         <ul>
-          <li>Implementation code and refactoring from my design notes</li>
-          <li>Test scaffolding, typing, linting fixes, CI setup</li>
-          <li>Learning an unfamiliar library or field quickly (Stim, Flask, Cloud)</li>
-          <li>Documentation drafts and adversarial review passes</li>
+          <li>Implementation code and refactoring from my written specifications</li>
+          <li>Test scaffolding, strict typing, linting fixes, and CI setup</li>
+          <li>Prototyping in adjacent libraries and frameworks (Stim, Flask, Google Cloud)</li>
+          <li>Documentation drafts and structured diagnostic audit passes</li>
         </ul>
       </div>
     </div>
 
     <div class="pipeline" aria-label="Build workflow">
-      <div class="step"><div class="n">01</div><div class="who me">Me</div><p>Question &amp; scope</p></div>
-      <div class="step"><div class="n">02</div><div class="who me">Me</div><p>Design note</p></div>
-      <div class="step"><div class="n">03</div><div class="who ai">AI</div><p>Implementation</p></div>
-      <div class="step"><div class="n">04</div><div class="who both">Both</div><p>Tests against analytic results</p></div>
-      <div class="step"><div class="n">05</div><div class="who both">Both</div><p>Independent review pass</p></div>
-      <div class="step"><div class="n">06</div><div class="who me">Me</div><p>Interpret &amp; release</p></div>
+      <div class="step"><div class="n">01</div><div class="who me">Me</div><p>Problem &amp; UX scope</p></div>
+      <div class="step"><div class="n">02</div><div class="who me">Me</div><p>Written spec</p></div>
+      <div class="step"><div class="n">03</div><div class="who ai">AI</div><p>Agentic build</p></div>
+      <div class="step"><div class="n">04</div><div class="who both">Both</div><p>Tests against exact results</p></div>
+      <div class="step"><div class="n">05</div><div class="who me">Me</div><p>Notebook &amp; demo assessment</p></div>
+      <div class="step"><div class="n">06</div><div class="who me">Me</div><p>Honest limits &amp; release</p></div>
     </div>
   </section>
 
