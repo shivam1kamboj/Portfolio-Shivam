@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Scientific software built alongside a theoretical physics PhD through specification-driven agentic workflows, verified against exact baselines, and evaluated in Jupyter notebooks and interactive demos.">
+<meta name="description" content="Scientific and security software built alongside a theoretical physics PhD using the Triple Point multi-agent workflow: qpe-check, Circuit Breaker (AWS PoC), nonmarkov_qec, and PCAT, with independently verifiable evidence.">
 <title>Builds &amp; Tools — Shivam Kamboj</title>
 <style>
   :root {
@@ -56,7 +56,8 @@
   .step p { margin: 4px 0 0; font-size: .88rem; color: #cfd6dd; }
 
   /* featured */
-  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; scroll-margin-top: 18px; }
+  .feature + .feature { margin-top: 24px; }
   .feature > * { min-width: 0; }
   .feature h3 { margin: 4px 0 2px; font-size: 1.45rem; }
   .version { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
@@ -82,6 +83,7 @@
   .dist { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 
   /* skills list */
+  .skills-subhead { font-size: 1.12rem; margin: 28px 0 12px; color: var(--text); }
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
   .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
   .skill code { color: var(--accent); font-size: .95rem; }
@@ -103,19 +105,20 @@
   <div class="top">
     <a href="index.html">&larr; Shivam Kamboj · Theoretical Physics</a>
     <nav aria-label="Page sections">
-      <a href="#how">How I build</a><a href="#featured">Featured</a><a href="#builds">Builds</a><a href="#skills">Workflow skills</a>
+      <a href="#how">How I build</a><a href="#featured">Featured</a><a href="#builds">Other builds</a><a href="#skills">Triple Point &amp; skills</a>
     </nav>
   </div>
 
   <!-- HERO -->
   <header class="hero">
     <div class="eyebrow">Beyond the dissertation</div>
-    <h1>Domain-guided software, built with <span>agentic workflows.</span></h1>
-    <p class="lead">My core research is effective Hamiltonian analysis and HPC simulation. Drawing on my research and teaching experience, I decide what software is worth building to improve user experience on tedious calculations or multi-step concepts. I direct AI coding agents from written specifications and analytic checks, and assess every tool myself in Jupyter notebooks and interactive use-case demos.</p>
+    <h1>Analytical problem solving with <span>agentic workflows.</span></h1>
+    <p class="lead">My core work in theoretical physics is effective Hamiltonian analysis and HPC simulation. The method of analytical problem solving carries directly to other technical fields. First, reduce the problem to its simplest form and understand its qualitative behavior. Next, solve the base case and check it against a known result. Complexity is then added step by step, so that each stage verifies the one before it. By formulating adjacent problems as mathematical models and directing AI coding tools under these checks, I build working software outside my subfield. Each featured build includes the raw records and verification scripts so that any reader can check the claims and see the limits directly.</p>
     <div class="stats">
       <div class="stat"><b>2 packages</b><small>on PyPI: qpe-check, nonmarkov-qec</small></div>
+      <div class="stat"><b>96 / 96 claims</b><small>recomputed from raw AWS logs: Circuit Breaker PoC</small></div>
+      <div class="stat"><b>1 plugin + 4 skills</b><small>open source on GitHub: Triple Point, Skill Set</small></div>
       <div class="stat"><b>In testing</b><small>PCAT, with UC Merced physics courses</small></div>
-      <div class="stat"><b>4 skills</b><small>custom AI workflow skills I wrote</small></div>
     </div>
   </header>
 
@@ -123,17 +126,17 @@
   <!-- HOW I BUILD -->
   <section id="how">
     <h2>How I run an agentic workflow</h2>
-    <p class="sub">A plain account of who does what. AI coding agents write a large share of the implementation code under written specifications and custom review skills. Based on my experience as a physicist and instructor, I decide what software will genuinely improve user experience, verify every result against exact baselines, and evaluate usability in Jupyter notebooks and working use-case demos before release.</p>
+    <p class="sub">A plain account of who does what. AI coding tools write a large share of the implementation code from my written specifications. For multi-step projects, I coordinate separate building and reviewing agents through <a href="#triple-point">Triple Point</a>. I define the problem, check the outputs against exact baselines or raw data, and test usability myself in Jupyter notebooks and working demos before release.</p>
 
     <div class="split">
       <div class="col me">
         <h3>What I own</h3>
         <ul>
-          <li>Deciding what to build from domain experience: identifying calculations or workflows where cleaner tooling improves user experience (for example, checking each QPE energy against exact diagonalization and reporting gate cost in one call before running on IBM hardware).</li>
+          <li>Choosing problems from research and teaching experience where a clean tool improves user experience. For example, <code>qpe-check</code> verifies each QPE energy against exact diagonalization and reports the gate cost before anything runs on IBM hardware.</li>
           <li>Writing design notes, mathematical conventions, and reusable agentic workflow skills before each module is built.</li>
           <li>Physics and math verification: analytic limits, symmetry reductions, and statistically matched baselines.</li>
-          <li>Assessing every change in Jupyter notebooks: while the coding agent works, I test each function side by side on real cases in a notebook and send revisions whenever an interface or output is unclear or inaccurate.</li>
-          <li>Building interactive use-case demos (web workbenches and end-to-end example notebooks) and testing them as an end user until the workflow is simple and reliable.</li>
+          <li>Testing every change in a Jupyter notebook while the coding agent works, and sending revisions until the interface is clear and the outputs are accurate.</li>
+          <li>Building interactive use-case demos (web workbenches and example notebooks) and using them as an end user until the workflow is simple and reliable.</li>
           <li>Reading the results and stating honest limits. These tools are built for clarity and day-to-day usability; my model is NumPy: simple to call, fast enough, and reliable.</li>
           <li>Adopting standard software engineering practices (automated testing, typing, CI, packaging) across releases.</li>
         </ul>
@@ -161,9 +164,9 @@
 
   <!-- FEATURED -->
   <section id="featured">
-    <h2>Featured build</h2>
-    <p class="sub">Phase estimation with every result checked against exact diagonalization, using the same numerical methods as my research.</p>
-    <article class="feature">
+    <h2>Featured builds</h2>
+    <p class="sub">Two verification-first projects: an open-source quantum phase estimation library checked against exact diagonalization, and a cloud intrusion containment proof of concept checked against raw AWS trial logs.</p>
+    <article class="feature" id="qpe-check">
       <div>
         <span class="tag domain">Adjacent field · Quantum algorithms</span>
         <h3>qpe-check</h3>
@@ -203,6 +206,50 @@ print(qc.verify(H, k=4, bits=8))          # QPE energy, exact energy, error, PAS
         <figcaption>Quickstart, from the README.</figcaption>
       </figure>
     </article>
+
+    <article class="feature" id="circuit-breaker">
+      <div>
+        <span class="tag domain">Outside physics · Cloud &amp; agentic security research</span>
+        <h3>Circuit Breaker</h3>
+        <p class="version">Proof of concept · tested on one personal AWS account · source-available (not a commercial product)</p>
+        <p><strong>Motivation and approach:</strong> After studying how cloud credential intrusion works, I saw a clear operational problem. As agentic workflows become more streamlined, automated credential misuse will also increase. A useful circuit breaker must detect and contain a compromised session without cutting off colleagues or slowing normal work. I approached this problem the way we treat a numerical problem in computational physics, starting from the idea of a closed-form solution. In this security setting, closed form reduces to two practical requirements. First, the containment rule and false-alarm bound hold by construction from their definitions. Second, every stated number is verified by raw evidence that anyone else can recompute.</p>
+        <p><strong>How it works:</strong> Stolen cloud credentials make valid API calls, and AWS's standard "revoke active sessions" cuts off every colleague sharing that role. Here, decoy secrets sit next to the real secrets, and normal services never read them. When a session reads a decoy, <code>CloudTrail &rarr; EventBridge &rarr; Lambda</code> writes a deny for that one session ID on its role. The breaker also follows <code>STS</code> role switches, blocking sessions the attacker opened earlier as well as new ones opened later. Colleagues using the same role keep working, and removing the deny undoes the block.</p>
+        <p><strong>Measured results (20 scripted trials on real AWS, Dec 17–18, 2026):</strong></p>
+        <ul class="claims">
+          <li><strong>False-alarm bound by construction:</strong> The false-alarm probability of the sequential scoring model is bounded analytically via Ville's inequality under a stated model of normal traffic.</li>
+          <li><strong>Containment speed:</strong> Block written automatically in <strong>6.3 s median</strong> (9.2 s p95, 10.9 s max). Stolen session blocked in <strong>12.0 s median</strong> on Secrets Manager and <strong>11.2 s median</strong> on S3; prior role-switched session blocked in <strong>12.7 s median</strong> (17.2 s max).</li>
+          <li><strong>No disruption to colleagues:</strong> An active colleague session sharing the same role was refused in <strong>0 of 19,812 checks</strong>. Under the standard setting (18 of 20 runs), the scripted attacker read <strong>0 real secrets</strong> after the block landed.</li>
+          <li><strong>Independent evidence check:</strong> <code>python evidence/verify.py</code> recomputes <strong>96 of 96 stated numbers</strong> from sanitized raw records with code separate from the experiment code.</li>
+          <li><strong>Honest limits and rejected ideas:</strong> An attacker who never touches a decoy is not stopped (tested: 0 blocks, 3/3 real reads worked). About 10 to 17 seconds pass before enforcement on Secrets Manager and S3, and AWS takes 5 to 7 minutes on DynamoDB and Parameter Store. Control runs also falsified two ideas kept in <code>notes/</code>: a faster undo that let a 2-second session-renewing attacker back in, and a "depth friction" slowdown that did not come from depth.</li>
+        </ul>
+        <div class="roles">
+          <div><b class="who me">Me</b><br>Problem selection, mathematical &amp; sequential detection model, control experiments, Triple Point workflow setup, review of raw logs and claims</div>
+          <div><b class="who ai">AI (Claude Code &amp; Antigravity)</b><br>Implementation, local mock-AWS test suite, and draft experiment notes under cross-agent review</div>
+        </div>
+        <span class="tag">Python 3.11+</span><span class="tag">AWS IAM / STS</span><span class="tag">CloudTrail &amp; EventBridge</span><span class="tag">Lambda</span><span class="tag">Ville's inequality</span><span class="tag">pytest</span>
+        <p class="links" style="margin-top:10px">
+          <a href="https://github.com/shivam1kamboj/circuit-breaker" target="_blank" rel="noopener noreferrer">Repository →</a>
+          <a href="https://shivam1kamboj.github.io/circuit-breaker/video/demo.mp4" target="_blank" rel="noopener noreferrer">Demo video (3 min) →</a>
+          <a href="https://github.com/shivam1kamboj/circuit-breaker/blob/main/evidence/README.md" target="_blank" rel="noopener noreferrer">Evidence (96/96 checks) →</a>
+          <a href="https://github.com/shivam1kamboj/circuit-breaker/blob/main/HOW_IT_WAS_BUILT.md" target="_blank" rel="noopener noreferrer">How it was built →</a>
+        </p>
+      </div>
+      <figure class="fig">
+<pre><code>git clone https://github.com/shivam1kamboj/circuit-breaker
+cd circuit-breaker
+python evidence/verify.py   # recomputes 96/96 stated numbers (no AWS account needed)
+pytest                      # runs AWS breaker tests against local fake AWS</code></pre>
+<pre><code>20 AWS trials (s after first decoy read)   median    p95    max
+----------------------------------------------------------------
+Block written automatically                  6.3     9.2   10.9
+Stolen session blocked (Secrets Manager)    12.0    15.8   16.2
+Stolen session blocked (S3)                 11.2    14.7   15.0
+Prior role-switched session blocked         12.7    15.2   17.2
+Undo: first call works / full restore        9.3 / 327.9 s median
+Colleague session on same role refused      0 / 19,812 checks</code></pre>
+        <figcaption>Laptop verification commands and 20-trial AWS summary from the repository.</figcaption>
+      </figure>
+    </article>
   </section>
 
   <!-- OTHER BUILDS -->
@@ -213,8 +260,8 @@ print(qc.verify(H, k=4, bits=8))          # QPE energy, exact energy, error, PAS
       <div class="card">
         <span class="dist">Adjacent · Quantum error correction</span>
         <h3>nonmarkov_qec</h3>
-        <p>A simulation and benchmarking library on Stim and PyMatching for rotated surface-code memory under time-correlated (Ornstein–Uhlenbeck and 1/f) noise parameterized from device measurements, compared against a statistically matched white-noise baseline.</p>
-        <p><strong>Results:</strong> Per-qubit correlated dephasing leaves the threshold invariant (p<sub>th</sub> ≈ 3.3×10⁻³, matching Kam et al. 2025). Adding correlated readout, two-qubit gates, and patch-wide noise (v0.2.0) lowers the threshold from 0.153% to 0.117% when shared across the patch; comparing blind, oracle, and correlation-aware MWPM decoders shows no measurable recovery.</p>
+        <p>A simulation and benchmarking library on Stim and PyMatching for rotated surface-code memory under time-correlated (Ornstein–Uhlenbeck and 1/f) noise, compared against a statistically matched white-noise baseline. It also accepts measured device parameters as input.</p>
+        <p><strong>Results:</strong> Per-qubit correlated dephasing leaves the threshold invariant (p<sub>th</sub> ≈ 3.3×10⁻³, consistent with Kam et al. 2025). Adding correlated readout, two-qubit gates, and patch-wide noise (v0.2.0) lowers the threshold from 0.153% to 0.117% with the standard (blind) decoder when the noise is fully shared across the patch; comparing blind, oracle, and correlation-aware MWPM decoders shows no measurable recovery.</p>
         <div><span class="tag">Python</span><span class="tag">Stim</span><span class="tag">PyMatching</span><span class="tag">Monte Carlo</span><span class="tag">bootstrap CIs</span></div>
         <p class="links"><a href="https://github.com/shivam1kamboj/nonmarkov_qec" target="_blank" rel="noopener noreferrer">Repository →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results.md" target="_blank" rel="noopener noreferrer">Benchmarks v1 →</a><a href="https://github.com/shivam1kamboj/nonmarkov_qec/blob/main/docs/results_v2.md" target="_blank" rel="noopener noreferrer">v2 →</a></p>
         <div class="foot">PyPI v0.2.0</div>
@@ -238,14 +285,47 @@ print(qc.verify(H, k=4, bits=8))          # QPE energy, exact energy, error, PAS
 
   <!-- SKILLS -->
   <section id="skills">
-    <h2>Workflow skills I've written for AI agents</h2>
-    <p class="sub">Reusable instructions that make AI assistants work to a researcher's standard. Listed by name and purpose; the code isn't shown.</p>
+    <h2>Agentic workflow plugin &amp; custom skills</h2>
+    <p class="sub">An open-source plugin for multi-agent review, and reusable open-source instructions I wrote so that AI coding tools work to a researcher's standard of verification.</p>
+
+    <article class="feature" id="triple-point">
+      <div>
+        <span class="tag domain">Open-source plugin · Multi-agent governance (MIT)</span>
+        <h3>Triple Point</h3>
+        <p class="version">Claude Code plugin &amp; standalone Python board for any AI coding tool · Python 3.9+ and Git</p>
+        <p>In thermodynamics, the triple point is the single condition where ice, liquid water, and vapor coexist in equilibrium. In this workflow, major project decisions go to a three-seat board consisting of me and two AI models (ideally from different providers so errors are less correlated). A major decision settles when all three seats agree; otherwise I decide, and the board records the result. I built <a href="#circuit-breaker">Circuit Breaker</a> with the first version of Triple Point and packaged it as an open-source plugin so other projects can install it.</p>
+        <ul class="claims">
+          <li><strong>Separated building and reviewing:</strong> Two or more AI coding runners take one ticket at a time from a scripted board. No runner can review a ticket it worked on, only the owner approves work to start, and revisions stop after two rounds so two models do not polish forever.</li>
+          <li><strong>Green-gate prerequisite:</strong> A ticket enters review only after a recorded git commit passes the automated tests and evidence-recomputation script.</li>
+          <li><strong>What independent review caught (ticket T-002):</strong> All unit tests passed, and the building agent reported 181 role-switched AWS sessions chased at a 4.7 s median. The reviewing agent recomputed from the raw JSON record and found that 179 entries logged <code>"chased 0"</code> and only <code>n = 2</code> were real hops (4.2 s and 4.9 s). That correction prevented a false summary and led to the 20-trial AWS study.</li>
+          <li><strong>Honest limits:</strong> Coordinates honest runners to keep work ordered; it is not a security control, and it does not invoke model APIs itself. The ticket board and cross-review rules come from one completed project, with general voting commands packaged afterward.</li>
+        </ul>
+        <span class="tag">Python 3.9+</span><span class="tag">Git</span><span class="tag">Claude Code plugin</span><span class="tag">Multi-agent cross-review</span><span class="tag">MIT License</span>
+        <p class="links" style="margin-top:10px">
+          <a href="https://github.com/shivam1kamboj/triple-point" target="_blank" rel="noopener noreferrer">Repository →</a>
+          <a href="https://shivam1kamboj.github.io/circuit-breaker/video/workflow.mp4" target="_blank" rel="noopener noreferrer">Workflow video (3 min) →</a>
+        </p>
+      </div>
+      <figure class="fig">
+<pre><code># Claude Code plugin install
+/plugin marketplace add shivam1kamboj/triple-point
+/plugin install triple-point@triple-point
+/triple-point:start</code></pre>
+<pre><code># Standalone install (any AI coding tool)
+git clone https://github.com/shivam1kamboj/triple-point
+python3 triple-point/plugins/triple-point/scripts/install.py your-project</code></pre>
+        <figcaption>Install commands from the Triple Point README; adds the ticket board without overwriting project files.</figcaption>
+      </figure>
+    </article>
+
+    <h3 class="skills-subhead">Individual verification &amp; review skills</h3>
     <div class="skills">
       <div class="skill"><code>project-memory</code><p>Keeps multi-session projects tied to verified foundations, so work doesn't build on assumptions already corrected.</p></div>
       <div class="skill"><code>no-quota-review</code><p>Expert review that flags only verified, substantive flaws: no padded suggestions, and no flip-flopping on decisions already made.</p></div>
       <div class="skill"><code>audit</code><p>Read-only diagnostic audit against stated criteria, producing a structured report.</p></div>
       <div class="skill"><code>apply-plan</code><p>Carries out approved changes, checks the build and tests, then cleans up.</p></div>
     </div>
+    <p class="links" style="margin-top:14px"><a href="https://github.com/shivam1kamboj/skill-set" target="_blank" rel="noopener noreferrer">Install these skills from GitHub →</a></p>
   </section>
   </main>
 
